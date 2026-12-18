@@ -1,175 +1,35 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10152b">
-<meta name="description" content="TransoFree is a free online language translator. Translate between popular world languages, listen, copy and save translations.">
-<title>TransoFree — Words connect worlds</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="TransoFree offers a simple text translator and practical language learning guides."><meta name="robots" content="index,follow"><meta name="theme-color" content="#15172e"><title>TransoFree | Free Language Translator and Guides</title>
 <style>
-:root{--bg:#f5f7fc;--ink:#171b31;--muted:#747b91;--line:#e6e9f2;--purple:#6b5cff;--cyan:#35c8d2;--panel:#fff;--shadow:0 22px 65px #26315b14}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 0%,#e9e7ff 0,transparent 28%),radial-gradient(circle at 95% 10%,#dff9f7 0,transparent 25%),var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);min-height:100vh}
-button,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24px 28px 48px}
-nav{display:flex;align-items:center;justify-content:space-between;padding:8px 0 48px}.brand{display:flex;align-items:center;gap:11px;font:700 23px Arial,Helvetica,sans-serif;letter-spacing:-.8px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--purple),#8b7dff 55%,var(--cyan));display:grid;place-items:center;color:white;box-shadow:0 8px 20px #6b5cff55}.logo svg{width:23px}.nav-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:13px}.pill{border:1px solid #dcd8ff;color:#594bea;background:#f1efff;padding:9px 14px;border-radius:30px;font-weight:700}
-.hero{text-align:center;margin:0 auto 34px;max-width:720px}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:#6257df;font-size:12px;font-weight:700;letter-spacing:.4px}.spark{color:#ffad42}.hero h1{font:700 clamp(36px,6vw,60px)/1.04 Arial,Helvetica,sans-serif;letter-spacing:-2.5px;margin:19px 0 14px}.gradient{background:linear-gradient(100deg,#6555f5,#24b9c8);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;line-height:1.7;margin:0}
-.translator{background:var(--panel);border:1px solid #e8eaf3;border-radius:24px;box-shadow:var(--shadow);padding:22px;max-width:980px;margin:auto}
-.langbar{display:grid;grid-template-columns:1fr 56px 1fr;gap:12px;align-items:center;margin-bottom:16px}.langbox{display:flex;align-items:center;gap:10px;background:#f7f8fc;border:1px solid var(--line);padding:0 14px;border-radius:13px;height:52px}.langbox label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.7px;white-space:nowrap}.langbox select{border:0;background:transparent;outline:0;color:var(--ink);font-weight:700;width:100%;min-width:0}.swap{width:44px;height:44px;border:1px solid #e3e0ff;background:#f2f0ff;color:#6555ef;border-radius:14px;font-size:20px;justify-self:center;transition:.2s}.swap:hover{transform:rotate(180deg);background:#e8e4ff}
-.editors{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pane{border:1px solid var(--line);border-radius:17px;overflow:hidden;min-height:250px;display:flex;flex-direction:column}.pane-top{padding:14px 16px 0;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700}.pane textarea{resize:vertical;min-height:176px;border:0;outline:0;padding:14px 16px;font-size:16px;line-height:1.65;color:var(--ink);background:transparent}.pane textarea::placeholder{color:#a5aabc}.pane-bottom{display:flex;align-items:center;justify-content:space-between;padding:8px 13px 12px;color:#969caf;font-size:11px;margin-top:auto}.tools{display:flex;gap:6px}.iconbtn{border:0;background:transparent;color:#858ba0;border-radius:9px;padding:7px 9px;font-size:15px}.iconbtn:hover{background:#f0efff;color:#5c50e8}.output{background:linear-gradient(145deg,#fbfbff,#f6fbff)}#result{white-space:pre-wrap;padding:14px 16px;font-size:16px;line-height:1.65;min-height:176px;color:#242944;overflow-wrap:anywhere}.placeholder{color:#a5aabc}
-.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px}.hint{color:var(--muted);font-size:12px;line-height:1.5}.primary{border:0;border-radius:13px;padding:15px 25px;color:white;font-weight:700;background:linear-gradient(100deg,#6758f5,#4c77ee);box-shadow:0 10px 22px #6758f544;min-width:190px}.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}.primary:disabled{opacity:.65;cursor:wait;transform:none}.status{font-size:12px;color:var(--muted);min-height:18px;margin-top:12px}.status.error{color:#c24155}.status.ok{color:#19856c}
-.below{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:980px;margin:20px auto 0}.feature{background:#ffffffb8;border:1px solid #e9ebf3;border-radius:16px;padding:17px;display:flex;gap:12px;align-items:flex-start}.feature-icon{width:34px;height:34px;border-radius:11px;background:#efedff;color:#6455ed;display:grid;place-items:center;font-size:17px;flex:none}.feature b{font-size:13px;display:block;margin:2px 0 5px}.feature span{font-size:11px;color:var(--muted);line-height:1.5;display:block}
-.history{max-width:980px;margin:28px auto 0}.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.history h2{font:600 18px Arial,Helvetica,sans-serif;margin:0}.clear{border:0;background:transparent;color:#7b73dc;font-size:12px;font-weight:700}.history-list{display:flex;gap:10px;overflow:auto;padding-bottom:5px}.history-item{min-width:210px;max-width:260px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:left}.history-item small{display:block;color:#777e92;font-size:10px;margin-bottom:6px}.history-item p{font-size:12px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.empty{font-size:12px;color:#969caf}
-footer{max-width:980px;margin:35px auto 0;padding-top:18px;border-top:1px solid #e5e8f0;display:flex;justify-content:space-between;gap:14px;color:#9298aa;font-size:11px;line-height:1.6}.footer-brand{font:700 14px Arial,Helvetica,sans-serif;color:#626982}
-@media(max-width:680px){.wrap{padding:17px 14px 32px}nav{padding-bottom:35px}.nav-right span:first-child{display:none}.hero{margin-bottom:25px}.hero p{font-size:14px}.translator{padding:13px;border-radius:19px}.langbar{grid-template-columns:1fr 40px 1fr;gap:5px}.langbox{padding:0 8px;gap:5px;height:48px}.langbox label{display:none}.langbox select{font-size:12px}.swap{width:36px;height:36px}.editors{grid-template-columns:1fr}.pane{min-height:210px}.pane textarea,#result{min-height:132px}.actions{align-items:stretch;flex-direction:column-reverse}.primary{width:100%}.below{grid-template-columns:1fr;gap:9px}.feature{padding:13px}.feature span{font-size:12px}footer{flex-direction:column}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<nav>
-  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h11M9 4v2c0 5-2 8-5 10M6 10c1 2 3 4 5 5M14 20l4-10 4 10M15.5 17h5"/></svg></div>Transo<span class="gradient">Free</span></div>
-  <div class="nav-right"><span>Words connect worlds</span><span class="pill">FREE TRANSLATOR</span></div>
-</nav>
-<header class="hero">
-  <div class="eyebrow"><span class="spark">✦</span> BREAK LANGUAGE BARRIERS</div>
-  <h1>Say it in <span class="gradient">any language.</span></h1>
-  <p>Meaning travels further when we understand each other. Translate your words in seconds with TransoFree.</p>
-</header>
-<main class="translator">
-  <div class="langbar">
-    <div class="langbox"><label for="source">From</label><select id="source" aria-label="Source language"></select></div>
-    <button class="swap" id="swap" title="Swap languages" aria-label="Swap languages">⇄</button>
-    <div class="langbox"><label for="target">To</label><select id="target" aria-label="Target language"></select></div>
-  </div>
-  <div class="editors">
-    <section class="pane">
-      <div class="pane-top"><span>YOUR TEXT</span><span id="count">0 / 5000</span></div>
-      <textarea id="input" maxlength="5000" placeholder="Type or paste something to translate…"></textarea>
-      <div class="pane-bottom"><span>Enter your message</span><div class="tools"><button class="iconbtn" id="mic" title="Speak your text" aria-label="Speak your text">🎙</button><button class="iconbtn" id="clear" title="Clear text" aria-label="Clear text">⌫</button></div></div>
-    </section>
-    <section class="pane output">
-      <div class="pane-top"><span>TRANSLATION</span><span id="targetLabel">HINDI</span></div>
-      <div id="result" class="placeholder" aria-live="polite">Your translation will appear here…</div>
-      <div class="pane-bottom"><span id="resultMeta">Ready when you are</span><div class="tools"><button class="iconbtn" id="listen" title="Listen to translation" aria-label="Listen to translation">🔊</button><button class="iconbtn" id="copy" title="Copy translation" aria-label="Copy translation">▢</button></div></div>
-    </section>
-  </div>
-  <div class="actions"><div class="hint">✦ Free translation powered by MyMemory.<br>For best results, use short, clear sentences.</div><button class="primary" id="translate">Translate now&nbsp; →</button></div>
-  <div class="status" id="status" role="status"></div>
-</main>
-<section class="below">
-  <div class="feature"><div class="feature-icon">⚡</div><div><b>Quick and simple</b><span>Translate text in a few clicks with a clean, easy interface.</span></div></div>
-  <div class="feature"><div class="feature-icon">🌍</div><div><b>Many languages</b><span>Choose from popular languages used around the world.</span></div></div>
-  <div class="feature"><div class="feature-icon">🔒</div><div><b>Your words, your device</b><span>Recent translations are stored locally in this browser.</span></div></div>
-</section>
-<section class="history">
-  <div class="history-head"><h2>Recent translations</h2><button class="clear" id="clearHistory">Clear history</button></div>
-  <div class="history-list" id="history"><span class="empty">Your recent translations will appear here.</span></div>
-</section>
-<footer><div><div class="footer-brand">TransoFree</div>Words connect worlds. Translate with confidence.</div><div>Translation provider: MyMemory (third-party service)<br>Original TransoFree code: CC0 1.0 · <span id="year"></span></div></footer>
-</div>
+:root{--ink:#191c32;--muted:#68718a;--line:#e5e8f1;--purple:#6657ed;--bg:#f5f7fc}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 8% 0%,#e9e7ff,transparent 28%),radial-gradient(circle at 95% 10%,#dff9f7,transparent 25%),var(--bg);font:16px Arial,sans-serif;color:var(--ink);line-height:1.65}.wrap{max-width:1050px;margin:auto;padding:18px 22px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:8px 0 28px}.brand{font-size:25px;font-weight:bold;text-decoration:none;color:var(--ink)}.brand span{color:var(--purple)}nav{display:flex;gap:7px;flex-wrap:wrap}nav a,footer a{color:#5147d5;text-decoration:none;padding:6px;font-size:13px}.hero{text-align:center;margin:8px auto 28px;max-width:720px}.tag{color:var(--purple);font-size:12px;font-weight:bold;letter-spacing:1px}.hero h1{font-size:clamp(35px,6vw,56px);line-height:1.1;margin:12px 0}.hero h1 span{color:var(--purple)}.hero p,.muted{color:var(--muted)}.panel,.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 15px 45px #28305b10}.panel{max-width:920px;margin:auto}.langs{display:grid;grid-template-columns:1fr 45px 1fr;gap:9px;margin-bottom:14px}.langs select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#f8f9fc}.swap{border:0;border-radius:10px;color:var(--purple);font-size:20px}.edit{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pane{border:1px solid var(--line);border-radius:12px;overflow:hidden}.pane b{display:block;padding:10px 12px;color:var(--muted);font-size:11px}.pane textarea{width:100%;min-height:155px;border:0;padding:12px;resize:vertical;font:16px Arial;outline:0}.result{min-height:155px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}.placeholder{color:#9299aa}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px}.primary{background:linear-gradient(100deg,#6758f5,#4777e9);color:white;border:0;border-radius:11px;padding:13px 20px;font-weight:bold}.status{font-size:12px;color:var(--muted);min-height:20px}.section{max-width:920px;margin:34px auto 0;scroll-margin-top:15px}.section h2{font-size:25px;margin-bottom:8px}.card{margin:12px 0;box-shadow:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card h3{font-size:17px;margin:2px 0 7px}.card p{margin:6px 0;color:#4d566e}.num{font-size:11px;color:var(--purple);font-weight:bold}.footer{max-width:920px;margin:35px auto 0;border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap}.note{background:#f7f8fc;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;color:var(--muted)}@media(max-width:680px){.wrap{padding:13px}.edit,.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.langs{grid-template-columns:1fr 36px 1fr}.langs select{font-size:12px;padding:11px 5px}.actions{align-items:stretch;flex-direction:column-reverse}.primary{width:100%}.panel{padding:12px}}
+</style></head><body><div class="wrap">
+<header class="top"><a class="brand" href="#home">Transo<span>Free</span></a><nav aria-label="Main navigation"><a href="#translator">Translator</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav></header>
+<main id="home"><section class="hero"><div class="tag">FREE LANGUAGE TRANSLATOR</div><h1>Words connect <span>worlds.</span></h1><p>Translate everyday text between popular languages and explore practical guides for clearer multilingual communication.</p></section>
+<section class="panel" id="translator"><h2>Translate your text</h2><div class="langs"><select id="src" aria-label="Source language"></select><button class="swap" id="swap" aria-label="Swap languages">⇄</button><select id="dst" aria-label="Target language"></select></div><div class="edit"><div class="pane"><b>YOUR TEXT · <span id="count">0</span>/5000</b><textarea id="input" maxlength="5000" placeholder="Type or paste text here…"></textarea><button id="mic" type="button">🎙 Speak</button></div><div class="pane"><b>TRANSLATION</b><div id="output" class="result placeholder">Your translation will appear here.</div><button id="copy" type="button">Copy</button> <button id="listen" type="button">🔊 Listen</button></div></div><div class="actions"><span class="muted" style="font-size:12px">Translation uses an external free service; limits apply.</span><button class="primary" id="go">Translate now →</button></div><div id="status" class="status" aria-live="polite"></div><div class="note">Text is sent to MyMemory when you select Translate. Do not submit confidential or sensitive information.</div></section>
+<section class="section" id="guides"><h2>Translation guides and language tips</h2><p class="muted">Original practical notes to help prepare text and review automated translations.</p><div class="grid">
+<article class="card"><span class="num">GUIDE 01</span><h3>Get clearer machine translations</h3><p>Write one idea per sentence. Use familiar words, identify the subject clearly, and avoid long chains of clauses. After translation, compare names, numbers, dates, and instructions with the original.</p></article>
+<article class="card"><span class="num">GUIDE 02</span><h3>Preparing English text for Hindi</h3><p>Identify who performs the action and what it affects. Hindi commonly places the verb near the end of a sentence. Check honorifics and gender agreement, especially in messages addressed to a person.</p></article>
+<article class="card"><span class="num">GUIDE 03</span><h3>English to Marathi: choose the tone</h3><p>Marathi forms of address can signal respect or familiarity. Decide whether the message is formal, friendly, or conversational. Review pronouns and verb forms before sharing it publicly.</p></article>
+<article class="card"><span class="num">GUIDE 04</span><h3>Keep the meaning of a message</h3><p>Identify the purpose: asking, inviting, warning, thanking, or apologising. Replace culture-specific idioms with plain explanations when a direct translation may confuse readers.</p></article>
+<article class="card"><span class="num">GUIDE 05</span><h3>Business translation checklist</h3><p>Verify company names, product names, prices, units, dates, and contact details. Keep the source text for review. Use qualified human review for legal promises, contracts, and payment conditions.</p></article>
+<article class="card"><span class="num">GUIDE 06</span><h3>Understanding Japanese politeness</h3><p>Japanese wording changes with relationship and setting. Automated output may choose an unsuitable level of politeness. Ask a fluent speaker to review customer emails, requests, and apologies.</p></article>
+<article class="card"><span class="num">GUIDE 07</span><h3>Check numbers and dates carefully</h3><p>Date formats, decimal separators, currencies, and units differ. Check every digit. Spell out the month if a date could be read in two ways and keep units beside measurements.</p></article>
+<article class="card"><span class="num">GUIDE 08</span><h3>When machine translation is not enough</h3><p>Automated translation can miss context, humour, legal meaning, and medical nuance. For contracts, health instructions, immigration documents, and safety notices, use a qualified human translator.</p></article>
+<article class="card"><span class="num">GUIDE 09</span><h3>Translate website paragraphs</h3><p>Translate one section at a time. Keep headings, lists, links, and product names consistent. Test the translated page on a phone so longer labels do not overlap or hide buttons.</p></article>
+<article class="card"><span class="num">GUIDE 10</span><h3>Build a useful vocabulary list</h3><p>Record each new word with its translation, a short example, and the context where you found it. Review the list regularly because one word may have several meanings in different subjects.</p></article>
+</div></section>
+<section class="section" id="about"><div class="card"><h2>About TransoFree</h2><p>TransoFree is an independent language-learning and text-translation website. It provides a simple text translator and practical guidance for preparing and reviewing translated text. Translation is provided by the third-party MyMemory service. Automated output may contain errors; important text should receive human review. TransoFree is not affiliated with Google or MyMemory.</p></div></section>
+<section class="section" id="contact"><div class="card"><h2>Contact Us</h2><p>For feedback, corrections, accessibility issues, or business enquiries, contact the site owner at the active email address published here.</p><p><strong>Contact email:</strong> [REPLACE THIS WITH YOUR ACTIVE EMAIL BEFORE PUBLISHING]</p></div></section>
+<section class="section" id="privacy"><div class="card"><h2>Privacy Policy</h2><p><strong>Last updated: 18 December 2026</strong></p><h3>Text submitted for translation</h3><p>When you select Translate, your text is sent to the MyMemory Translation API for processing. MyMemory is an independent third-party service and its own privacy practices and terms apply. Do not submit passwords, financial details, medical records, or confidential information.</p><h3>Browser storage</h3><p>This version may store a small recent-translation history in your browser's local storage. It is stored on your device and can be cleared through your browser settings.</p><h3>Speech features</h3><p>Speech input may request microphone permission and uses browser speech recognition where supported. Speech output uses your browser or device. Their privacy practices may apply.</p><h3>Cookies, ads and analytics</h3><p>This version does not intentionally include analytics or advertising scripts. If advertising, analytics, or other third-party features are added, this policy must be updated. If AdSense is added after approval, Google may use cookies or similar technologies under its policies.</p><h3>Contact and updates</h3><p>For privacy questions, use the contact email published on this website. This policy should be reviewed and updated when site features or applicable requirements change.</p></div></section>
+<section class="section" id="terms"><div class="card"><h2>Terms and Conditions</h2><p><strong>Last updated: 18 December 2026</strong></p><h3>Permitted use</h3><p>You may use TransoFree for lawful personal, educational, or business text translation. Do not misuse the site, disrupt its operation, or submit content unlawfully.</p><h3>Translation accuracy</h3><p>Machine translations may contain errors, omissions, or wording that does not fit the context. The service is provided without a guarantee of accuracy, completeness, or availability. Do not rely only on automated output for legal, medical, financial, safety-critical, or official documents.</p><h3>Third-party service</h3><p>The translation feature relies on MyMemory, which is independent of TransoFree. Provider terms, privacy practices, quotas, and availability apply and may change.</p><h3>Intellectual property</h3><p>The original TransoFree code in this project is dedicated under CC0 1.0. This does not apply to third-party services, trademarks, or material returned by external services. Visitors are responsible for having rights to text they submit.</p><h3>Changes</h3><p>Features and these terms may be updated as the website changes. Please review this page periodically.</p><h3>Contact</h3><p>Use the active contact email published on this website for questions about these terms.</p></div></section>
+</main><footer class="footer"><span>© <span id="year"></span> TransoFree · Independent translation tool</span><span><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#contact">Contact</a><a href="#about">About</a></span></footer></div>
 <script>
-const languages = [
- ["ar","Arabic"],["bn","Bengali"],["zh-CN","Chinese (Simplified)"],["zh-TW","Chinese (Traditional)"],["cs","Czech"],["da","Danish"],["nl","Dutch"],["en","English"],["fi","Finnish"],["fr","French"],["de","German"],["el","Greek"],["gu","Gujarati"],["he","Hebrew"],["hi","Hindi"],["hu","Hungarian"],["id","Indonesian"],["it","Italian"],["ja","Japanese"],["jv","Javanese"],["kn","Kannada"],["ko","Korean"],["la","Latin"],["ml","Malayalam"],["mr","Marathi"],["ne","Nepali"],["no","Norwegian"],["fa","Persian"],["pl","Polish"],["pt","Portuguese"],["pa","Punjabi"],["ro","Romanian"],["ru","Russian"],["es","Spanish"],["sv","Swedish"],["ta","Tamil"],["te","Telugu"],["th","Thai"],["tr","Turkish"],["uk","Ukrainian"],["ur","Urdu"],["vi","Vietnamese"]
-];
-const $ = id => document.getElementById(id);
-const source=$("source"), target=$("target"), input=$("input"), result=$("result"), status=$("status");
-for(const [code,name] of languages){
-  source.add(new Option(name,code)); target.add(new Option(name,code));
-}
-source.value="en"; target.value="hi"; $("targetLabel").textContent="HINDI";
-function setStatus(message,type=""){status.textContent=message;status.className="status "+type;}
-function langName(code){return languages.find(x=>x[0]===code)?.[1]||code;}
-function updateCount(){$("count").textContent=input.value.length+" / 5000";}
-input.addEventListener("input",updateCount);
-target.addEventListener("change",()=>{$("targetLabel").textContent=langName(target.value).toUpperCase();});
-$("swap").addEventListener("click",()=>{
-  const old=source.value; source.value=target.value; target.value=old;
-  $("targetLabel").textContent=langName(target.value).toUpperCase();
-  const oldInput=input.value; input.value=result.textContent==="Your translation will appear here…"?"":result.textContent;
-  if(oldInput && result.textContent!=="Your translation will appear here…"){result.textContent=oldInput;result.classList.remove("placeholder");}
-  updateCount();setStatus("Languages swapped.");
-});
-$("clear").addEventListener("click",()=>{input.value="";updateCount();setStatus("");});
-function splitUtf8(text,maxBytes=450){
-  const words=text.match(/\S+\s*/g)||[];const chunks=[];let chunk="";
-  for(const word of words){
-    if(new TextEncoder().encode(word).length>maxBytes){
-      if(chunk){chunks.push(chunk);chunk="";}
-      let part="";
-      for(const char of word){if(new TextEncoder().encode(part+char).length>maxBytes){chunks.push(part);part="";}part+=char;}
-      chunk=part;continue;
-    }
-    if(new TextEncoder().encode(chunk+word).length>maxBytes){if(chunk)chunks.push(chunk);chunk=word;}else chunk+=word;
-  }
-  if(chunk)chunks.push(chunk);return chunks;
-}
-async function translateChunk(text){
-  const params=new URLSearchParams({q:text,langpair:source.value+"|"+target.value,mt:"1"});
-  const response=await fetch("https://api.mymemory.translated.net/get?"+params.toString(),{method:"GET"});
-  if(!response.ok)throw new Error("Translation service returned HTTP "+response.status);
-  const data=await response.json();
-  if(Number(data.responseStatus)!==200){
-    if(data.quotaFinished)throw new Error("The free daily translation quota has been reached. Please try again tomorrow.");
-    throw new Error(data.responseDetails||"The translation service could not complete this request.");
-  }
-  return data.responseData?.translatedText||"";
-}
-async function doTranslate(){
-  const text=input.value.trim();
-  if(!text){setStatus("Please enter some text to translate.","error");input.focus();return;}
-  if(source.value===target.value){result.textContent=text;result.classList.remove("placeholder");setStatus("Source and target languages are the same.","ok");return;}
-  const btn=$("translate");btn.disabled=true;btn.textContent="Translating…";setStatus("Translating your text…");
-  try{
-    const chunks=splitUtf8(text);
-    const translated=[];
-    for(let i=0;i<chunks.length;i++){
-      if(i>0) await new Promise(r=>setTimeout(r,350));
-      translated.push(await translateChunk(chunks[i]));
-      if(chunks.length>1)setStatus("Translating part "+(i+1)+" of "+chunks.length+"…");
-    }
-    const output=translated.join("");
-    result.textContent=output;result.classList.remove("placeholder");
-    $("resultMeta").textContent=langName(source.value)+" → "+langName(target.value);
-    setStatus("Translation complete. Please review important translations for accuracy.","ok");
-    saveHistory(text,output);
-  }catch(err){setStatus(err.message||"Something went wrong. Please try again.","error");}
-  finally{btn.disabled=false;btn.textContent="Translate now  →";}
-}
-$("translate").addEventListener("click",doTranslate);
-input.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")doTranslate();});
-$("copy").addEventListener("click",async()=>{
-  const value=result.classList.contains("placeholder")?"":result.textContent;
-  if(!value){setStatus("There is no translation to copy.","error");return;}
-  try{await navigator.clipboard.writeText(value);setStatus("Translation copied to clipboard.","ok");}
-  catch{setStatus("Copy is unavailable in this browser. Select the translation and copy it.","error");}
-});
-function speak(text,lang){
-  if(!text){setStatus("There is no text to read aloud.","error");return;}
-  if(!("speechSynthesis" in window)){setStatus("Text-to-speech is not supported in this browser.","error");return;}
-  speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=lang; speechSynthesis.speak(utterance);
-}
-$("listen").addEventListener("click",()=>speak(result.classList.contains("placeholder")?"":result.textContent,target.value));
-$("mic").addEventListener("click",()=>{
-  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!Recognition){setStatus("Speech input is not supported in this browser. Try Chrome.","error");return;}
-  const rec=new Recognition();rec.lang=source.value;rec.interimResults=false;rec.maxAlternatives=1;
-  rec.onstart=()=>setStatus("Listening… speak now.");rec.onresult=e=>{input.value=e.results[0][0].transcript;updateCount();setStatus("Speech added to the text box.","ok");};rec.onerror=()=>setStatus("Could not recognize speech. Please try again.","error");rec.start();
-});
-function getHistory(){try{return JSON.parse(localStorage.getItem("transofree-history")||"[]");}catch{return [];}}
-function saveHistory(original,translated){
-  const items=getHistory();items.unshift({original,translated,from:source.value,to:target.value,at:new Date().toLocaleString()});
-  localStorage.setItem("transofree-history",JSON.stringify(items.slice(0,8)));renderHistory();
-}
-function renderHistory(){
-  const box=$("history"),items=getHistory();box.innerHTML="";
-  if(!items.length){box.innerHTML='<span class="empty">Your recent translations will appear here.</span>';return;}
-  items.forEach(item=>{
-    const b=document.createElement("button");b.className="history-item";
-    const small=document.createElement("small");small.textContent=langName(item.from)+" → "+langName(item.to)+" · "+item.at;
-    const p=document.createElement("p");p.textContent=item.original+" → "+item.translated;
-    b.append(small,p);b.addEventListener("click",()=>{input.value=item.original;result.textContent=item.translated;result.classList.remove("placeholder");source.value=item.from;target.value=item.to;$("targetLabel").textContent=langName(item.to).toUpperCase();updateCount();setStatus("Loaded from recent translations.");window.scrollTo({top:0,behavior:"smooth"});});box.append(b);
-  });
-}
-$("clearHistory").addEventListener("click",()=>{localStorage.removeItem("transofree-history");renderHistory();setStatus("Translation history cleared.");});
-$("year").textContent=new Date().getFullYear();updateCount();renderHistory();
-</script>
-</body>
-</html>
+const languages=[["ar","Arabic"],["bn","Bengali"],["zh-CN","Chinese (Simplified)"],["zh-TW","Chinese (Traditional)"],["nl","Dutch"],["en","English"],["fr","French"],["de","German"],["gu","Gujarati"],["hi","Hindi"],["id","Indonesian"],["it","Italian"],["ja","Japanese"],["kn","Kannada"],["ko","Korean"],["ml","Malayalam"],["mr","Marathi"],["ne","Nepali"],["fa","Persian"],["pl","Polish"],["pt","Portuguese"],["pa","Punjabi"],["ru","Russian"],["es","Spanish"],["ta","Tamil"],["te","Telugu"],["th","Thai"],["tr","Turkish"],["ur","Urdu"],["vi","Vietnamese"]];
+const $=x=>document.getElementById(x),src=$("src"),dst=$("dst"),input=$("input"),out=$("output"),status=$("status");languages.forEach(([c,n])=>{src.add(new Option(n,c));dst.add(new Option(n,c))});src.value="en";dst.value="hi";$("year").textContent=new Date().getFullYear();input.oninput=()=>$("count").textContent=input.value.length;
+$("swap").onclick=()=>{let a=src.value;src.value=dst.value;dst.value=a;if(!out.classList.contains("placeholder")){let t=input.value;input.value=out.textContent;out.textContent=t} $("count").textContent=input.value.length};
+function chunks(s,max=450){let a=[],p="";for(let c of s){if(new TextEncoder().encode(p+c).length>max){a.push(p);p=""}p+=c}if(p)a.push(p);return a}
+async function part(q){let p=new URLSearchParams({q,langpair:src.value+"|"+dst.value,mt:"1"}),r=await fetch("https://api.mymemory.translated.net/get?"+p);if(!r.ok)throw Error("Translation provider unavailable. Try again later.");let d=await r.json();if(+d.responseStatus!==200)throw Error(d.responseDetails||"Translation could not be completed.");return d.responseData?.translatedText||""}
+$("go").onclick=async()=>{let s=input.value.trim();if(!s){status.textContent="Enter text first.";return}if(src.value===dst.value){out.textContent=s;out.classList.remove("placeholder");return}let b=$("go");b.disabled=true;b.textContent="Translating…";status.textContent="Translating using MyMemory…";try{let a=chunks(s),v=[];for(let i=0;i<a.length;i++){if(i)await new Promise(r=>setTimeout(r,350));v.push(await part(a[i]))}out.textContent=v.join("");out.classList.remove("placeholder");status.textContent="Translation complete. Check important text for accuracy.";try{let h=JSON.parse(localStorage.getItem("tf-history")||"[]");h.unshift({source:s,result:out.textContent});localStorage.setItem("tf-history",JSON.stringify(h.slice(0,5)))}catch(e){}}catch(e){status.textContent=e.message}finally{b.disabled=false;b.textContent="Translate now →"}};
+$("copy").onclick=async()=>{if(out.classList.contains("placeholder"))return;try{await navigator.clipboard.writeText(out.textContent);status.textContent="Copied."}catch(e){status.textContent="Copy unavailable in this browser."}};
+$("listen").onclick=()=>{if(out.classList.contains("placeholder")||!window.speechSynthesis)return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(out.textContent);u.lang=dst.value;speechSynthesis.speak(u)};
+$("mic").onclick=()=>{let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){status.textContent="Speech input is not supported in this browser.";return}let r=new R();r.lang=src.value;r.onresult=e=>{input.value=e.results[0][0].transcript;$("count").textContent=input.value.length};r.onerror=()=>status.textContent="Speech recognition failed.";r.start()};
+</script></body></html>
